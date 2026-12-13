@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.1](https://github.com/aaronshifman/backstage/compare/app-v0.9.0...app-v0.9.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **deps:** update dependency zod to v4.6.6 [security] ([#33](https://github.com/aaronshifman/backstage/issues/33)) ([7b4f36a](https://github.com/aaronshifman/backstage/commit/7b4f36ae757f9c71aeb9b77e3dacc9c8831d1979))
+* route argocd over in-cluster network ([#35](https://github.com/aaronshifman/backstage/issues/35)) ([174111f](https://github.com/aaronshifman/backstage/commit/174111f13e34c470a75f104027f1d220401f2d41))
+
 ## [0.9.0](https://github.com/aaronshifman/backstage/compare/app-v0.8.1...app-v0.9.0) (2026-10-29)
 
 
