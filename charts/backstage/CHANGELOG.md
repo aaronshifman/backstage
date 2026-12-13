@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.3](https://github.com/aaronshifman/backstage/compare/chart-v0.9.2...chart-v0.9.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* **chart:** release app 0.9.1 ([#34](https://github.com/aaronshifman/backstage/issues/34)) ([c8b8a24](https://github.com/aaronshifman/backstage/commit/c8b8a240873f3c34d436c7ef17e464f0eafc0e79))
+* route argocd over in-cluster network ([#35](https://github.com/aaronshifman/backstage/issues/35)) ([174111f](https://github.com/aaronshifman/backstage/commit/174111f13e34c470a75f104027f1d220401f2d41))
+
 ## [0.9.2](https://github.com/aaronshifman/backstage/compare/chart-v0.9.1...chart-v0.9.2) (2026-10-30)
 
 
