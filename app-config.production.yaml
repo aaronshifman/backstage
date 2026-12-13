@@ -35,6 +35,14 @@ auth:
           resolvers:
             - resolver: emailMatchingUserEntityProfileEmail
 
+argocd:
+  appLocatorMethods:
+    - type: 'config'
+      instances:
+        - name: argo
+          url: http://argocd-server.argocd.svc.cluster.local
+          token: ${ARGOCD_KEY}
+
 kubernetes:
   clusterLocatorMethods:
     - type: config
