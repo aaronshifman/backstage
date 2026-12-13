@@ -7,6 +7,8 @@
     'helpers:pinGitHubActionDigests',
   ],
   schedule: ['before 6am on monday'],
+  prHourlyLimit: 0,
+  prConcurrentLimit: 0,
   rangeStrategy: 'bump',
   postUpdateOptions: ['yarnDedupeHighest'],
   internalChecksFilter: 'strict',
@@ -14,8 +16,6 @@
   lockFileMaintenance: {
     enabled: true,
     schedule: ['before 6am on monday'],
-    prHourlyLimit: 0,
-    prConcurrentLimit: 0,
     semanticCommitType: 'fix',
     semanticCommitScope: 'deps',
   },
