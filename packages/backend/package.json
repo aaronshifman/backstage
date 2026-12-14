@@ -16,8 +16,8 @@
     "build-image": "docker build ../.. -f Dockerfile --tag backstage"
   },
   "dependencies": {
-    "@backstage-community/plugin-argocd-backend": "^1.7.2",
-    "@backstage-community/plugin-catalog-backend-module-keycloak": "^3.23.1",
+    "@backstage-community/plugin-argocd-backend": "^1.8.1",
+    "@backstage-community/plugin-catalog-backend-module-keycloak": "^3.25.0",
     "@backstage-community/plugin-tech-insights-backend": "^3.1.0",
     "@backstage-community/plugin-tech-insights-backend-module-jsonfc": "^0.10.0",
     "@backstage/backend-defaults": "^0.19.1",
