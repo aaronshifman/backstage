@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.9.2](https://github.com/aaronshifman/backstage/compare/app-v0.9.1...app-v0.9.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update backstage-community ([#47](https://github.com/aaronshifman/backstage/issues/47)) ([d37e347](https://github.com/aaronshifman/backstage/commit/d37e347e0ee4b615c4c12c706d719c2510aa22d1))
+* **deps:** update dependency @kubernetes/client-node to v2 ([#61](https://github.com/aaronshifman/backstage/issues/61)) ([6cb463b](https://github.com/aaronshifman/backstage/commit/6cb463b36e197181ad1e4789a7aa9feccbd64c43))
+* **deps:** update dependency backstage/backstage to v1.57.4 ([#48](https://github.com/aaronshifman/backstage/issues/48)) ([956a170](https://github.com/aaronshifman/backstage/commit/956a1707928b5aed70d8124129ccda27480661ec))
+
 ## [0.9.1](https://github.com/aaronshifman/backstage/compare/app-v0.9.0...app-v0.9.1) (2026-12-13)
 
 
