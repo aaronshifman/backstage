@@ -65,7 +65,7 @@
       "prettier --write"
     ]
   },
-  "packageManager": "yarn@4.15.0",
+  "packageManager": "yarn@4.19.0",
   "dependenciesMeta": {
     "@swc/core": {
       "built": true
