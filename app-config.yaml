@@ -112,6 +112,7 @@ auth:
         metadataUrl: https://keycloak.shifman.dev/realms/master/.well-known/openid-configuration
         clientId: backstage
         clientSecret: ${BACKSTAGE_KEY}
+        prompt: auto
         signIn:
           resolvers:
             - resolver: emailMatchingUserEntityProfileEmail
