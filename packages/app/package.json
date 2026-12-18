@@ -46,7 +46,7 @@
     "@backstage/ui": "^0.20.0",
     "@internal/backstage-plugin-k8s-cnpg": "workspace:^",
     "@internal/backstage-plugin-kubescape": "workspace:^",
-    "@material-ui/core": "^4.12.4",
+    "@mui/material": "^5.0.0",
     "@material-ui/icons": "^4.11.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
