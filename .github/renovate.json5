@@ -55,8 +55,8 @@
     { matchPackageNames: ['@types/**'], groupName: 'types' },
     { matchManagers: ['dockerfile'], groupName: 'docker base images' },
     { matchManagers: ['github-actions'], groupName: 'github actions' },
-    { matchPackageNames: ['node'], groupName: 'node' },
-    { matchPackageNames: ['node'], matchUpdateTypes: ['major'], dependencyDashboardApproval: true },
+    { matchDepNames: ['node'], groupName: 'node' },
+    { matchDepNames: ['node'], matchUpdateTypes: ['major'], dependencyDashboardApproval: true },
 
     { matchDepTypes: ['dependencies'], semanticCommitType: 'fix', semanticCommitScope: 'deps' },
     { matchDepTypes: ['devDependencies'], semanticCommitType: 'chore', semanticCommitScope: 'deps' },
