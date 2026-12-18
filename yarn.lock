@@ -8992,7 +8992,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@playwright/test@npm:^1.65.2":
+"@playwright/test@npm:^1.66.0":
   version: 1.66.0
   resolution: "@playwright/test@npm:1.66.0"
   dependencies:
@@ -13839,7 +13839,7 @@ __metadata:
     "@internal/backstage-plugin-kubescape": "workspace:^"
     "@material-ui/core": "npm:^4.12.4"
     "@material-ui/icons": "npm:^4.11.3"
-    "@playwright/test": "npm:^1.65.2"
+    "@playwright/test": "npm:^1.66.0"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.3.3"
@@ -28791,7 +28791,7 @@ __metadata:
     "@backstage/cli-defaults": "npm:^0.1.8"
     "@backstage/e2e-test-utils": "npm:^0.1.2"
     "@jest/environment-jsdom-abstract": "npm:^30.5.2"
-    "@playwright/test": "npm:^1.65.2"
+    "@playwright/test": "npm:^1.66.0"
     "@types/jest": "npm:^30.0.0"
     jest: "npm:^30.5.2"
     jsdom: "npm:^27.4.0"
