@@ -6079,8 +6079,8 @@ __metadata:
     "@backstage/plugin-catalog-react": "npm:^4.0.0"
     "@backstage/theme": "npm:^0.7.4"
     "@backstage/ui": "npm:^0.20.0"
-    "@material-ui/core": "npm:^4.12.4"
     "@material-ui/icons": "npm:^4.11.3"
+    "@mui/material": "npm:^5.0.0"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.3.3"
@@ -6141,8 +6141,8 @@ __metadata:
     "@backstage/plugin-catalog-react": "npm:^4.0.0"
     "@backstage/theme": "npm:^0.7.4"
     "@backstage/ui": "npm:^0.20.0"
-    "@material-ui/core": "npm:^4.12.4"
     "@material-ui/icons": "npm:^4.11.3"
+    "@mui/material": "npm:^5.0.0"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:^16.3.3"
@@ -7892,7 +7892,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mui/material@npm:^5.12.2, @mui/material@npm:^5.15.16":
+"@mui/material@npm:^5.0.0, @mui/material@npm:^5.12.2, @mui/material@npm:^5.15.16":
   version: 5.18.0
   resolution: "@mui/material@npm:5.18.0"
   dependencies:
@@ -13866,8 +13866,8 @@ __metadata:
     "@backstage/ui": "npm:^0.20.0"
     "@internal/backstage-plugin-k8s-cnpg": "workspace:^"
     "@internal/backstage-plugin-kubescape": "workspace:^"
-    "@material-ui/core": "npm:^4.12.4"
     "@material-ui/icons": "npm:^4.11.3"
+    "@mui/material": "npm:^5.0.0"
     "@playwright/test": "npm:^1.66.0"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
