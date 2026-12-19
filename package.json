@@ -50,9 +50,9 @@
     "typescript": "~5.9.3"
   },
   "resolutions": {
-    "@types/node": "^24",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@yarnpkg/core/got": "npm:^11.8.6"
   },
   "prettier": "@backstage/cli/config/prettier",
