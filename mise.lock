@@ -36,8 +36,8 @@ checksum = "sha256:97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e4656
 url = "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip"
 
 [[tools.prettier]]
-version = "3.8.3"
-aube = { path = ".mise/locks/prettier/3.8.3", digest = "sha256:49e1d4e4d3604357a6fbce102457588e0bb44f3d82385a376d82b3ed5d6f5c88" }
+version = "3.10.2"
+aube = { path = ".mise/locks/prettier/3.10.2", digest = "sha256:209c0e8400414cc9892572f8300eacebc8f0fb37c406e8e664dc523dc6c240b4" }
 backend = "npm:prettier"
 specifiers = ["latest"]
 
