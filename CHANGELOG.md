@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.9.3](https://github.com/aaronshifman/backstage/compare/app-v0.9.2...app-v0.9.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#69](https://github.com/aaronshifman/backstage/issues/69)) ([78f68a4](https://github.com/aaronshifman/backstage/commit/78f68a4197190aab65ba84dd906584799712d707))
+* **deps:** update backstage-community ([#75](https://github.com/aaronshifman/backstage/issues/75)) ([f7a91e7](https://github.com/aaronshifman/backstage/commit/f7a91e73823cebb227f48543e881349c258f6b59))
+* **deps:** update backstage-community ([#81](https://github.com/aaronshifman/backstage/issues/81)) ([c6cdaaa](https://github.com/aaronshifman/backstage/commit/c6cdaaacb6b4b922f6b0a61fd90fc708e9eca8ce))
+* send oauth prompt auto instead of none ([#71](https://github.com/aaronshifman/backstage/issues/71)) ([84348bc](https://github.com/aaronshifman/backstage/commit/84348bca0b82d8048e6c81877c1b8441c1994821))
+
 ## [0.9.2](https://github.com/aaronshifman/backstage/compare/app-v0.9.1...app-v0.9.2) (2026-12-14)
 
 
