@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.4](https://github.com/aaronshifman/backstage/compare/chart-v0.9.3...chart-v0.9.4) (2026-12-20)
+
+
+### Bug Fixes
+
+* **chart:** release app 0.9.2 ([#66](https://github.com/aaronshifman/backstage/issues/66)) ([a69cc86](https://github.com/aaronshifman/backstage/commit/a69cc8659c7ccaeee81bbc33f54e699c7303a06d))
+* **chart:** release app 0.9.3 ([#72](https://github.com/aaronshifman/backstage/issues/72)) ([b2e166b](https://github.com/aaronshifman/backstage/commit/b2e166b5589d7ffd5656eec6754bac9406f88c86))
+
 ## [0.9.3](https://github.com/aaronshifman/backstage/compare/chart-v0.9.2...chart-v0.9.3) (2026-12-13)
 
 
