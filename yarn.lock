@@ -12485,7 +12485,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^24":
+"@types/node@npm:^24.19.5":
   version: 24.19.5
   resolution: "@types/node@npm:24.19.5"
   dependencies:
@@ -12577,7 +12577,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react-dom@npm:^18":
+"@types/react-dom@npm:^18.3.7":
   version: 18.3.7
   resolution: "@types/react-dom@npm:18.3.7"
   peerDependencies:
@@ -12616,7 +12616,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:^18":
+"@types/react@npm:^18.3.32":
   version: 18.3.32
   resolution: "@types/react@npm:18.3.32"
   dependencies:
