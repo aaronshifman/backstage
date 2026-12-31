@@ -29,8 +29,8 @@ export function computeComponentCompletenessFacts(
   );
   const hasK8sAnnotation = Boolean(
     ann['backstage.io/kubernetes-id'] ||
-      ann['backstage.io/kubernetes-namespace'] ||
-      ann['backstage.io/kubernetes-label-selector'],
+    ann['backstage.io/kubernetes-namespace'] ||
+    ann['backstage.io/kubernetes-label-selector'],
   );
 
   return {

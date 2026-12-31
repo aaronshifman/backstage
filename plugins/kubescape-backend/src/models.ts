@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-
 export const RawSummarySchema = z.object({
   metadata: z
     .object({
@@ -91,4 +90,3 @@ export const RawConfigScanSchema = z.object({
     .optional(),
 });
 export type RawConfigScan = z.infer<typeof RawConfigScanSchema>;
-

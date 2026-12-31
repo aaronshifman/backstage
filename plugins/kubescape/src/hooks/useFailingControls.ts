@@ -33,9 +33,7 @@ export function useFailingControls(
         { signal: controller.signal },
       );
       if (!response.ok)
-        throw new Error(
-          `Failed to fetch failing controls: ${response.status}`,
-        );
+        throw new Error(`Failed to fetch failing controls: ${response.status}`);
       return response.json();
     } catch (error) {
       errorApi.post(error instanceof Error ? error : new Error(String(error)));

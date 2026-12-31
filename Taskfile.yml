@@ -1,22 +1,8 @@
 # yaml-language-server: $schema=https://taskfile.dev/schema.json
 
-version: "3"
+version: '3'
 dotenv:
   - .env
-
-vars:
-  CA_DATA:
-    sh: kubectl config view --raw -o jsonpath='{.clusters[?(@.name=="shifman")].cluster.certificate-authority-data}'
-  KUBERNETES_TOKEN:
-    sh: kubectl create token backstage -n backstage --duration=24h
-  GITHUB_TOKEN:
-    sh: gh auth token
-
-env:
-  CA_DATA: "{{.CA_DATA}}"
-  KUBERNETES_TOKEN: "{{.KUBERNETES_TOKEN}}"
-  GITHUB_TOKEN: "{{.GITHUB_TOKEN}}"
-  KUBERNETES_CP: "https://192.168.2.21:6443"
 
 tasks:
   default:
@@ -25,6 +11,18 @@ tasks:
 
   run:
     desc: Start the dev server
+    vars:
+      CA_DATA:
+        sh: kubectl config view --raw -o jsonpath='{.clusters[?(@.name=="shifman")].cluster.certificate-authority-data}'
+      KUBERNETES_TOKEN:
+        sh: kubectl create token backstage -n backstage --duration=24h
+      GITHUB_TOKEN:
+        sh: gh auth token
+    env:
+      CA_DATA: '{{.CA_DATA}}'
+      KUBERNETES_TOKEN: '{{.KUBERNETES_TOKEN}}'
+      GITHUB_TOKEN: '{{.GITHUB_TOKEN}}'
+      KUBERNETES_CP: 'https://192.168.2.21:6443'
     cmd: yarn start
 
   test:

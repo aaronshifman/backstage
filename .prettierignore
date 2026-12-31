@@ -4,3 +4,5 @@ coverage
 .vscode
 charts/backstage/templates
 **/src/generated
+.mise
+CHANGELOG.md

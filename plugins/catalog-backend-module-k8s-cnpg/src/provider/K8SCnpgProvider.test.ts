@@ -98,7 +98,9 @@ describe('mapClusterToEntity', () => {
   });
 
   it('handles missing status gracefully', () => {
-    const cluster = { metadata: { name: 'bare', namespace: 'default' } } as unknown as CnpgCluster;
+    const cluster = {
+      metadata: { name: 'bare', namespace: 'default' },
+    } as unknown as CnpgCluster;
     const deferred = mapClusterToEntity(cluster, 'group:default/platform');
     expect(deferred.entity.metadata.name).toBe('bare--default');
     expect(deferred.entity.kind).toBe('Resource');
