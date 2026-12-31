@@ -36,6 +36,7 @@ spec:
       source: *previousCluster
   {{- end}}
   instances: {{.Values.postgres.replicas}}
+  enablePDB: {{.Values.postgres.enablePDB}}
   storage:
     size: 5Gi
     storageClass: "longhorn-single"
