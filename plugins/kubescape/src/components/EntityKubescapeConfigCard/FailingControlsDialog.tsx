@@ -1,26 +1,20 @@
 import {
+  Alert,
+  Cell,
+  Column,
   Dialog,
-  DialogTitle,
-  DialogContent,
-  Table,
-  TableHead,
-  TableRow,
-  TableCell,
-  TableBody,
-  CircularProgress,
-  Typography,
-  Chip,
+  DialogBody,
+  DialogHeader,
   Link,
-} from '@material-ui/core';
+  Row,
+  Skeleton,
+  TableBody,
+  TableHeader,
+  TableRoot,
+  Text,
+} from '@backstage/ui';
 import { FailingControl } from '../../types';
-
-const SEVERITY_COLORS: Record<string, string> = {
-  critical: '#b71c1c',
-  high: '#e53935',
-  medium: '#fb8c00',
-  low: '#fdd835',
-  unknown: '#9e9e9e',
-};
+import { SeverityTag } from '../SeverityTag/SeverityTag';
 
 type Props = {
   open: boolean;
@@ -42,34 +36,40 @@ export function FailingControlsDialog({
   error,
 }: Props) {
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth aria-labelledby="failing-controls-dialog-title">
-      <DialogTitle id="failing-controls-dialog-title">
+    <Dialog
+      isOpen={open}
+      onOpenChange={isOpen => {
+        if (!isOpen) onClose();
+      }}
+      width={800}
+    >
+      <DialogHeader>
         Failing Controls — {workloadKind}/{workloadName}
-      </DialogTitle>
-      <DialogContent>
-        {loading && <CircularProgress />}
+      </DialogHeader>
+      <DialogBody>
+        {loading && <Skeleton width="100%" height={120} />}
         {error && (
-          <Typography color="error">
-            Failed to load controls: {error.message}
-          </Typography>
+          <Alert
+            status="danger"
+            title="Failed to load controls"
+            description={error.message}
+          />
         )}
         {!loading && !error && controls.length === 0 && (
-          <Typography>No failing controls found.</Typography>
+          <Text>No failing controls found.</Text>
         )}
         {!loading && !error && controls.length > 0 && (
-          <Table size="small">
-            <TableHead>
-              <TableRow>
-                <TableCell>Control</TableCell>
-                <TableCell>Severity</TableCell>
-                <TableCell>Score</TableCell>
-                <TableCell>Info</TableCell>
-              </TableRow>
-            </TableHead>
+          <TableRoot aria-label="Failing controls">
+            <TableHeader>
+              <Column isRowHeader>Control</Column>
+              <Column>Severity</Column>
+              <Column>Score</Column>
+              <Column>Info</Column>
+            </TableHeader>
             <TableBody>
               {controls.map(c => (
-                <TableRow key={c.controlID}>
-                  <TableCell>
+                <Row key={c.controlID}>
+                  <Cell>
                     <Link
                       href={`https://kubescape.io/docs/controls/${c.controlID.toLowerCase()}/`}
                       target="_blank"
@@ -77,29 +77,18 @@ export function FailingControlsDialog({
                     >
                       {c.controlID}
                     </Link>
-                  </TableCell>
-                  <TableCell>
-                    <Chip
-                      size="small"
-                      label={c.severity}
-                      style={{
-                        backgroundColor:
-                          SEVERITY_COLORS[c.severity.toLowerCase()] ??
-                          '#9e9e9e',
-                        color:
-                          c.severity.toLowerCase() === 'low' ? '#000' : '#fff',
-                        fontWeight: 600,
-                      }}
-                    />
-                  </TableCell>
-                  <TableCell>{c.scoreFactor}</TableCell>
-                  <TableCell>{c.info || '—'}</TableCell>
-                </TableRow>
+                  </Cell>
+                  <Cell>
+                    <SeverityTag severity={c.severity} />
+                  </Cell>
+                  <Cell>{c.scoreFactor}</Cell>
+                  <Cell>{c.info || '—'}</Cell>
+                </Row>
               ))}
             </TableBody>
-          </Table>
+          </TableRoot>
         )}
-      </DialogContent>
+      </DialogBody>
     </Dialog>
   );
 }

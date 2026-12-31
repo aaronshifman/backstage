@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderInTestApp } from '@backstage/frontend-test-utils';
 import { discoveryApiRef, fetchApiRef } from '@backstage/frontend-plugin-api';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
@@ -26,11 +27,25 @@ const mockVulnData = [
   },
 ];
 
-function renderCard(vulnResponse: any = mockVulnData) {
-  const mockFetch = jest.fn().mockResolvedValue({
+const mockCves = [
+  {
+    id: 'CVE-2024-0001',
+    severity: 'critical',
+    packageName: 'openssl',
+    packageVersion: '1.1.1',
+    fixedVersion: '1.1.1w',
+    title: 'Buffer overflow',
+  },
+];
+
+function renderCard(
+  vulnResponse: any = mockVulnData,
+  cveResponse: any = mockCves,
+) {
+  const mockFetch = jest.fn().mockImplementation(async (url: string) => ({
     ok: true,
-    json: async () => vulnResponse,
-  });
+    json: async () => (url.includes('/cves') ? cveResponse : vulnResponse),
+  }));
 
   return renderInTestApp(
     <EntityProvider entity={mockEntity as any}>
@@ -78,5 +93,14 @@ describe('EntityKubescapeVulnCard', () => {
   it('shows empty state when no data', async () => {
     await renderCard([]);
     expect(await screen.findByText(/no scan data/i)).toBeInTheDocument();
+  });
+
+  it('opens the CVE dialog with a table of CVEs', async () => {
+    await renderCard();
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: /view cves/i }));
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    expect(await screen.findByText('CVE-2024-0001')).toBeInTheDocument();
+    expect(screen.getByText('openssl')).toBeInTheDocument();
   });
 });

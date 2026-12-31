@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { renderInTestApp } from '@backstage/frontend-test-utils';
 import { discoveryApiRef, fetchApiRef } from '@backstage/frontend-plugin-api';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
@@ -25,11 +26,24 @@ const mockConfigData = [
   },
 ];
 
-function renderCard(configResponse: any = mockConfigData) {
-  const mockFetch = jest.fn().mockResolvedValue({
+const mockControls = [
+  {
+    controlID: 'C-0017',
+    severity: 'High',
+    scoreFactor: 7,
+    info: 'Immutable container filesystem',
+  },
+];
+
+function renderCard(
+  configResponse: any = mockConfigData,
+  controlsResponse: any = mockControls,
+) {
+  const mockFetch = jest.fn().mockImplementation(async (url: string) => ({
     ok: true,
-    json: async () => configResponse,
-  });
+    json: async () =>
+      url.includes('/configscans/controls') ? controlsResponse : configResponse,
+  }));
 
   return renderInTestApp(
     <EntityProvider entity={mockEntity as any}>
@@ -75,5 +89,15 @@ describe('EntityKubescapeConfigCard', () => {
   it('shows empty state when no data', async () => {
     await renderCard([]);
     expect(await screen.findByText(/no scan data/i)).toBeInTheDocument();
+  });
+
+  it('opens the failing controls dialog', async () => {
+    await renderCard();
+    const user = userEvent.setup();
+    await user.click(
+      await screen.findByRole('button', { name: /view failing controls/i }),
+    );
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    expect(await screen.findByText('C-0017')).toBeInTheDocument();
   });
 });

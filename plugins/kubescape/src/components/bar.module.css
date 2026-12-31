@@ -1,0 +1,28 @@
+.bar {
+  display: flex;
+  height: 12px;
+  width: 100%;
+  border-radius: var(--bui-radius-full);
+  overflow: hidden;
+}
+
+.segment {
+  height: 100%;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bui-space-4);
+  margin-top: var(--bui-space-2);
+}
+
+.legendItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.legendLabel {
+  text-transform: uppercase;
+}
