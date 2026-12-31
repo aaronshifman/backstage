@@ -19,6 +19,7 @@ postgres:
   enabled: true
   clusterName: backstage
   replicas: 3
+  enablePDB: true
   backups:
     enabled: true
     s3Location: https://s3.foo.com
