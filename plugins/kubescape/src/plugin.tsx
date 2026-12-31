@@ -18,9 +18,9 @@ const entityKubescapeVulnCard = EntityCardBlueprint.make({
   params: {
     filter: hasKubernetesAnnotations,
     loader: () =>
-      import(
-        './components/EntityKubescapeVulnCard/EntityKubescapeVulnCard'
-      ).then(m => <m.EntityKubescapeVulnCard />),
+      import('./components/EntityKubescapeVulnCard/EntityKubescapeVulnCard').then(
+        m => <m.EntityKubescapeVulnCard />,
+      ),
   },
 });
 
@@ -29,9 +29,9 @@ const entityKubescapeConfigCard = EntityCardBlueprint.make({
   params: {
     filter: hasKubernetesAnnotations,
     loader: () =>
-      import(
-        './components/EntityKubescapeConfigCard/EntityKubescapeConfigCard'
-      ).then(m => <m.EntityKubescapeConfigCard />),
+      import('./components/EntityKubescapeConfigCard/EntityKubescapeConfigCard').then(
+        m => <m.EntityKubescapeConfigCard />,
+      ),
   },
 });
 

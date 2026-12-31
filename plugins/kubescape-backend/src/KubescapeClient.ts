@@ -10,7 +10,15 @@ import {
   WorkloadConfigScan,
   FailingControl,
 } from './types';
-import { RawConfigScan, RawConfigScanSchema, RawManifest, RawManifestMatch, RawManifestSchema, RawSummary, RawSummarySchema } from './models';
+import {
+  RawConfigScan,
+  RawConfigScanSchema,
+  RawManifest,
+  RawManifestMatch,
+  RawManifestSchema,
+  RawSummary,
+  RawSummarySchema,
+} from './models';
 
 const KUBESCAPE_GROUP = 'spdx.softwarecomposition.kubescape.io';
 const KUBESCAPE_VERSION = 'v1beta1';

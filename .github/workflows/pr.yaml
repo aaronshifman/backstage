@@ -33,7 +33,7 @@ jobs:
           filters: .github/path-filters.yaml
 
   validate:
-    name: Test and Lint
+    name: Test
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
@@ -54,11 +54,32 @@ jobs:
       - name: Run tests
         run: yarn test:all
 
-      - name: Run linter
-        run: yarn lint:all
-
       - name: TypeScript check
         run: yarn tsc --noEmit
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          cache: 'yarn'
+
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: task
+
+      - name: Install deps
+        run: yarn install --immutable
+
+      - name: Lint and format check
+        run: task lint
 
   helm-lint:
     name: Helm Lint
