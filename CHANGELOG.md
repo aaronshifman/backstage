@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.10.0](https://github.com/aaronshifman/backstage/compare/app-v0.9.3...app-v0.10.0) (2026-12-31)
+
+
+### Features
+
+* Replace MUI with backstage internal ui layer ([#95](https://github.com/aaronshifman/backstage/issues/95)) ([e526872](https://github.com/aaronshifman/backstage/commit/e52687252dbfcaf7364473595d5751b00f181ae3))
+
+
+### Bug Fixes
+
+* **deps:** update backstage-community ([#89](https://github.com/aaronshifman/backstage/issues/89)) ([b25c55b](https://github.com/aaronshifman/backstage/commit/b25c55b81cf8b5e4892d1d4dca65d7417e937ac9))
+* **deps:** update dependency @backstage-community/plugin-github-actions to ^1.8.0 ([#93](https://github.com/aaronshifman/backstage/issues/93)) ([a1f716d](https://github.com/aaronshifman/backstage/commit/a1f716d1d39aedc9701739f44776b76242b90d1d))
+* **deps:** update dependency @kubernetes/client-node to ^2.0.3 ([#87](https://github.com/aaronshifman/backstage/issues/87)) ([723c737](https://github.com/aaronshifman/backstage/commit/723c7371678a4c2126b846426084d1f4f42d8a49))
+
 ## [0.9.3](https://github.com/aaronshifman/backstage/compare/app-v0.9.2...app-v0.9.3) (2026-12-20)
 
 
