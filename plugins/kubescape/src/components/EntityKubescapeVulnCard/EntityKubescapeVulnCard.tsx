@@ -1,48 +1,18 @@
 import { useState } from 'react';
-import { InfoCard } from '@backstage/core-components';
-import { useEntity } from '@backstage/plugin-catalog-react';
-import {
-  Typography,
-  Button,
-  CircularProgress,
-  makeStyles,
-} from '@material-ui/core';
-import SecurityIcon from '@material-ui/icons/Security';
+import { EntityInfoCard, useEntity } from '@backstage/plugin-catalog-react';
+import { Alert, Button, Skeleton, Text } from '@backstage/ui';
+import { RiShieldLine } from '@remixicon/react';
+import { CardTitle } from '../CardTitle/CardTitle';
 import { SeverityBar } from '../SeverityBar/SeverityBar';
 import { CveDialog } from './CveDialog';
 import { useVulnerabilities } from '../../hooks/useVulnerabilities';
 import { useCves } from '../../hooks/useCves';
 import { SeverityCounts } from '../../types';
+import styles from '../workloadRow.module.css';
 
 function getContainerSuffix(containerName: string): string {
   return containerName ? ` (${containerName})` : '';
 }
-
-const useStyles = makeStyles(theme => ({
-  header: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: theme.spacing(1),
-  },
-  totalCount: {
-    fontSize: '0.875rem',
-    color: theme.palette.text.secondary,
-  },
-  workloadRow: {
-    marginTop: theme.spacing(1.5),
-    paddingTop: theme.spacing(1.5),
-    borderTop: `1px solid ${theme.palette.divider}`,
-  },
-  workloadLabel: {
-    fontSize: '0.8rem',
-    color: theme.palette.text.secondary,
-    marginBottom: theme.spacing(0.5),
-  },
-  viewCveBtn: {
-    marginTop: theme.spacing(1),
-  },
-}));
 
 function sumSeverities(
   items: Array<{ severities: SeverityCounts }>,
@@ -60,7 +30,6 @@ function sumSeverities(
 }
 
 export function EntityKubescapeVulnCard() {
-  const classes = useStyles();
   const { entity } = useEntity();
   const ann = entity.metadata.annotations ?? {};
   const namespace = ann['backstage.io/kubernetes-namespace'];
@@ -84,23 +53,28 @@ export function EntityKubescapeVulnCard() {
   const aggregated = sumSeverities(workloads ?? []);
   const total = Object.values(aggregated).reduce((s, n) => s + n, 0);
 
-  const titleAction =
-    total > 0 ? (
-      <span className={classes.totalCount}>{total} total</span>
-    ) : null;
-
   return (
-    <InfoCard
-      title="Vulnerability Scan"
-      titleTypographyProps={{ variant: 'h6' }}
-      icon={<SecurityIcon />}
-      action={titleAction}
+    <EntityInfoCard
+      title={
+        <CardTitle icon={<RiShieldLine size={18} aria-hidden />}>
+          Vulnerability Scan
+        </CardTitle>
+      }
+      headerActions={
+        total > 0 ? (
+          <Text variant="body-small" color="secondary">
+            {total} total
+          </Text>
+        ) : undefined
+      }
     >
-      {loading && <CircularProgress size={24} />}
+      {loading && <Skeleton width="100%" height={12} />}
       {error && (
-        <Typography color="error">
-          Failed to load vulnerability data: {error.message}
-        </Typography>
+        <Alert
+          status="danger"
+          title="Failed to load vulnerability data"
+          description={error.message}
+        />
       )}
       {!loading && !error && (
         <>
@@ -108,19 +82,25 @@ export function EntityKubescapeVulnCard() {
           {(workloads ?? []).map(w => (
             <div
               key={`${w.workloadName}-${w.containerName}`}
-              className={classes.workloadRow}
+              className={styles.row}
             >
-              <Typography className={classes.workloadLabel}>
+              <Text
+                as="div"
+                variant="body-small"
+                color="secondary"
+                className={styles.label}
+              >
                 {w.workloadKind}/{w.workloadName}
                 {w.imageTag
                   ? ` · ${w.imageTag}`
                   : getContainerSuffix(w.containerName)}
-              </Typography>
+              </Text>
               <SeverityBar counts={w.severities} />
               <Button
                 size="small"
-                className={classes.viewCveBtn}
-                onClick={() => {
+                variant="secondary"
+                className={styles.button}
+                onPress={() => {
                   setSelectedWorkload(w.workloadName);
                   setDialogOpen(true);
                 }}
@@ -139,6 +119,6 @@ export function EntityKubescapeVulnCard() {
         loading={cvesLoading}
         error={cvesError}
       />
-    </InfoCard>
+    </EntityInfoCard>
   );
 }

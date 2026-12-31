@@ -1,0 +1,54 @@
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bui-space-2);
+}
+
+.subtitle {
+  margin-bottom: var(--bui-space-3);
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: var(--bui-space-3);
+  padding-bottom: var(--bui-space-3);
+  border-bottom: 1px solid var(--bui-border-1);
+}
+
+.stat {
+  text-align: center;
+}
+
+.statLabel {
+  margin-top: var(--bui-space-1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.healthy {
+  color: var(--bui-fg-success);
+}
+
+.degraded {
+  color: var(--bui-fg-danger);
+}
+
+.statusRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--bui-space-2) 0;
+}
+
+.statusRow + .statusRow {
+  border-top: 1px solid var(--bui-border-1);
+}
+
+.tagOk {
+  color: var(--bui-fg-success);
+}
+
+.tagErr {
+  color: var(--bui-fg-danger);
+}
